@@ -10,11 +10,10 @@ html_handling = "auto-trailing-slash"
 run_worker_first = ["/api/*"]
 
 # D1 lưu email thư tuần và lượt xem, lượt bấm.
-# Bỏ dấu # ở 4 dòng dưới sau khi tạo D1: npx wrangler d1 create nhattran-life
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "nhattran-life"
-# database_id = "DÁN_ID_VÀO_ĐÂY"
+[[d1_databases]]
+binding = "DB"
+database_name = "nhattran-life"
+database_id = "17df6dde-1705-4bae-9ab5-0503ebe8f803"
 
 # Mật khẩu xem trang /thong-ke/ (không ghi vào file này):
 #   npx wrangler secret put STATS_KEY
