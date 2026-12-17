@@ -11,6 +11,7 @@ export const SITE = {
   zaloText: '0382 885 519',
   facebook: 'https://www.facebook.com/tvnnhattran',
   email: 'tvn.nhattran@gmail.com',
+  giftFile: '/files/checklist-15-phut-soat-quang-cao.pdf',
   gift: 'Checklist 15 phút soát tài khoản quảng cáo trước khi tăng ngân sách',
 };
 

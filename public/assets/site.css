@@ -305,3 +305,24 @@ img{max-width:100%;display:block}
 .reply .muted{font-size:14px}
 .to-top{position:fixed;right:20px;bottom:20px;z-index:45;width:48px;height:48px;border-radius:999px;border:0;background:var(--moss);color:var(--on);font-size:22px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .to-top:hover{background:var(--cu);color:#fff}
+
+/* quà tặng */
+.card.gift-row{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.gift-list{margin:4px 0 6px;padding-left:18px;color:var(--muted);font-size:.95rem}.gift-list li{margin:4px 0}
+.gift-copy{display:flex;flex-direction:column;gap:10px}
+.gift-pages{position:relative;height:340px;width:100%}
+.gift-pages img{position:absolute;width:62%;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(20,30,25,.18);border:1px solid var(--line)}
+.gift-pages img:first-child{left:0;top:10px;transform:rotate(-3deg);z-index:2}
+.gift-pages img:last-child{right:0;top:0;transform:rotate(4deg)}
+@media(max-width:760px){.card.gift-row{grid-template-columns:1fr}.gift-pages{height:300px}}
+.form-msg a.btn{margin-top:8px;display:inline-flex}
+
+/* thống kê */
+.stats-form{display:flex;gap:10px;flex-wrap:wrap}.stats-form input,.stats-form select{flex:1;min-width:160px;padding:11px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:inherit}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}.kpis div{background:var(--tint);border-radius:14px;padding:14px}.kpis b{display:block;font-family:Lora,serif;font-size:1.8rem;color:var(--moss)}.kpis span{color:var(--muted);font-size:.9rem}
+.spark{display:flex;align-items:flex-end;gap:3px;height:90px;margin-bottom:18px;border-bottom:1px solid var(--line)}.spark i{flex:1;background:var(--cu);border-radius:3px 3px 0 0;opacity:.85}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.stats-grid h3{font-family:Lora,serif;font-size:1.05rem;margin:0 0 8px}
+.stats-grid ol{list-style:none;margin:0;padding:0;font-size:.9rem}.stats-grid li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px dashed var(--line)}.stats-grid li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:700px){.stats-grid{grid-template-columns:1fr}}
+.st-panel{width:100%;max-width:900px}.st-panel .stats-form button{flex:0 0 auto}
+.spark i{max-width:28px}

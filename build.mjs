@@ -203,7 +203,7 @@ const newsletter = (intro = 'Mỗi sáng Chủ nhật, một lá thư ngắn v�
 <h2>Thư tuần</h2>
 <p>${intro}</p>
 <p class="small"><strong>Quà khi đăng ký:</strong> ${esc(SITE.gift)}.</p>
-<form class="subscribe" data-subscribe>
+<form class="subscribe" data-subscribe data-gift="${SITE.giftFile}">
 <label class="sr" for="em-${Math.random().toString(36).slice(2, 7)}">Email của bạn</label>
 <input type="email" name="email" required placeholder="ban@email.com" autocomplete="email">
 <button class="btn" type="submit">Nhận thư</button>
@@ -503,10 +503,30 @@ ${coffee()}`;
 
 function gifts() {
   const body = `
-<header class="page-head">${kicker('Quà tặng')}<h1><span class="hl">Quà</span> cho người đọc</h1><p>Mấy tài liệu mình dùng thật trong công việc, gửi miễn phí cho bạn đăng ký thư tuần.</p></header>
-<section class="list"><div class="gift card pad"><span class="eyebrow cu">Checklist</span><h2 class="h3">${esc(SITE.gift)}</h2><p>Những thứ mình soát lại trước mỗi lần tăng ngân sách quảng cáo: offer, trang đích, đo lường, tệp khách. Đăng ký thư tuần ở dưới, mình gửi kèm lá thư đầu tiên.</p><a class="btn" href="#thu-tuan">Nhận quà ↓</a></div></section>
-${newsletter()}`;
-  write('qua-tang/index.html', layout({ title: 'Quà tặng', active: 'qua-tang', body, path: '/qua-tang/' }));
+<header class="page-head">${kicker('Quà tặng')}<h1><span class="hl">Quà</span> cho người đọc</h1><p>Tài liệu mình dùng trong công việc, gửi miễn phí cho bạn đăng ký thư tuần.</p></header>
+<section class="list"><div class="gift card pad gift-row">
+<div class="gift-copy"><span class="eyebrow cu">Checklist · PDF 3 trang</span><h2 class="h3">${esc(SITE.gift)}</h2>
+<p>15 mục chia làm 5 nhóm: offer, trang đích, đo lường, tệp khách và bước tăng tiền. Mỗi mục chừng một phút. Có công thức tính chi phí mỗi đơn tối đa, bảng đọc kết quả và một trang để ghi chú khi soát.</p>
+<ul class="gift-list"><li>In ra, cầm bút đánh dấu từng mục</li><li>Mục nào chưa qua thì sửa mục đó trước</li><li>Hợp với shop nhỏ và doanh nghiệp chạy Facebook, Instagram</li></ul>
+<a class="btn" href="#thu-tuan">Nhận quà ↓</a></div>
+<div class="gift-pages"><img src="/img/checklist-trang-1.webp" alt="Trang 1 của checklist" width="640" height="905" ><img src="/img/checklist-trang-2.webp" alt="Trang 2 của checklist" width="640" height="905" loading="lazy"></div>
+</div></section>
+${newsletter('Điền email, bấm Nhận thư là tải được checklist ngay. Sáng Chủ nhật mình gửi lá thư đầu tiên.')}`;
+  write('qua-tang/index.html', layout({ title: 'Quà tặng', active: 'qua-tang', body, path: '/qua-tang/', desc: SITE.gift }));
+}
+
+function stats() {
+  const body = `
+<header class="page-head">${kicker('Riêng cho chủ trang')}<h1><span class="hl">Thống kê</span> nhattran.life</h1><p>Lượt xem, lượt bấm và người đăng ký thư tuần. Nhập mật khẩu thống kê (STATS_KEY) để xem, trình duyệt sẽ nhớ cho lần sau.</p></header>
+<section class="st-panel card pad">
+<form class="stats-form" data-stats><input type="password" name="key" placeholder="Mật khẩu thống kê" autocomplete="current-password" required><select name="ngay"><option value="7">7 ngày</option><option value="30" selected>30 ngày</option><option value="90">90 ngày</option></select><button class="btn" type="submit">Xem</button></form>
+<p class="form-msg" data-stats-msg></p>
+<div class="stats-out" data-stats-out hidden>
+<div class="kpis"><div><b data-k="xem">0</b><span>lượt xem</span></div><div><b data-k="bam">0</b><span>lượt bấm</span></div><div><b data-k="sub">0</b><span>người nhận thư</span></div></div>
+<div class="spark" data-spark></div>
+<div class="stats-grid"><div><h3>Trang được xem nhiều</h3><ol data-t="pages"></ol></div><div><h3>Nút và link được bấm</h3><ol data-t="clicks"></ol></div><div><h3>Người đọc đến từ</h3><ol data-t="refs"></ol></div><div><h3>Đăng ký thư ở trang</h3><ol data-t="subs"></ol></div></div>
+</div></section>`;
+  write('thong-ke/index.html', layout({ title: 'Thống kê', active: '', body, path: '/thong-ke/' }).replace('<head>', '<head><meta name="robots" content="noindex,nofollow">'));
 }
 
 function misc() {
@@ -518,11 +538,11 @@ function misc() {
   write('rss.xml', rss);
   const urls = ['/', '/bai/', '/nhat-ky/', '/khoa-hoc/', '/gioi-thieu/', '/qua-tang/', ...SPACES.map((s) => `/khong-gian/${s.key}/`), ...posts.map((p) => `/bai/${p.slug}/`)];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${SITE.url}${u}</loc></url>`).join('')}</urlset>`);
-  write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /thong-ke/\nSitemap: ${SITE.url}/sitemap.xml\n`);
 }
 
 // ---------- run ----------
-for (const d of ['bai', 'khong-gian', 'nhat-ky', 'khoa-hoc', 'gioi-thieu', 'qua-tang', 'ngau-nhien']) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
+for (const d of ['bai', 'khong-gian', 'nhat-ky', 'khoa-hoc', 'gioi-thieu', 'qua-tang', 'ngau-nhien', 'thong-ke']) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
 home();
 posts.forEach(postPage);
 listPage({ rel: 'bai/index.html', title: 'Tất cả bài viết', intro: 'Bài dài, mỗi tuần. Mới nhất ở trên cùng.', active: '', items: posts, kick: 'Bài viết' });
@@ -531,5 +551,6 @@ diary();
 courses();
 about();
 gifts();
+stats();
 misc();
 console.log(`Đã build ${posts.length} bài, ${notes.length} nhật ký → public/`);

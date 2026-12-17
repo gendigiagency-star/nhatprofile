@@ -201,7 +201,63 @@
     try {
       const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, page: location.pathname }) });
       if (!r.ok) throw new Error();
-      msg.textContent = 'Xong rồi. Lá thư đầu tiên kèm quà sẽ tới hộp thư của bạn sáng Chủ nhật này.'; f.reset();
-    } catch (err) { msg.innerHTML = 'Chưa gửi được. Bạn nhắn mình qua <a href="https://zalo.me/0382885519">Zalo</a> giúp nhé.'; }
+      msg.innerHTML = 'Xong rồi. Quà của bạn đây, lá thư đầu tiên tới hộp thư sáng Chủ nhật này.<br><a class="btn sm" href="' + (f.dataset.gift || '/qua-tang/') + '" download data-track="tai-qua">Tải checklist (PDF)</a>'; f.reset();
+      track('dang-ky', location.pathname);
+    } catch (err) {
+      if (window.NT_BASE !== undefined) { msg.innerHTML = 'Bản xem trước chưa lưu email. Bạn vẫn tải thử quà ở đây.<br><a class="btn sm" href="' + window.NT_BASE + (f.dataset.gift || '').replace(/^\//, '') + '" download>Tải checklist (PDF)</a>'; return; }
+      msg.innerHTML = 'Chưa gửi được. Bạn nhắn mình qua <a href="https://zalo.me/0382885519">Zalo</a> giúp nhé.';
+    }
   }));
+})();
+
+/* đếm lượt xem và lượt bấm: gửi về /api/hit, không cookie, không lưu IP */
+function track(kind, target) {
+  try {
+    const ref = document.referrer && !document.referrer.startsWith(location.origin) ? new URL(document.referrer).hostname : '';
+    const data = JSON.stringify({ p: location.pathname, k: kind, t: target || '', r: ref });
+    if (!/^(localhost|127\.)/.test(location.hostname) && location.protocol === 'https:' && window.NT_BASE === undefined) navigator.sendBeacon('/api/hit', new Blob([data], { type: 'application/json' }));
+  } catch (e) {}
+}
+track('xem');
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href]'); if (!a) return;
+  const href = a.getAttribute('href') || '';
+  const label = a.dataset.track
+    || (a.closest('.mid-cta') && 'goi-y-giua-bai')
+    || (a.closest('.reply') && 'tra-loi-bai')
+    || (/zalo\.me/.test(href) && 'zalo') || (/facebook\.com/.test(href) && 'facebook')
+    || (/^https?:/.test(href) && !href.includes(location.hostname) && 'link-ngoai')
+    || (a.matches('.btn,.btn-o') && 'nut') || '';
+  if (label) track('bam', label + ' ' + href.slice(0, 120));
+});
+
+/* trang thống kê riêng */
+(() => {
+  const f = document.querySelector('[data-stats]'); if (!f) return;
+  const out = document.querySelector('[data-stats-out]'), msg = document.querySelector('[data-stats-msg]');
+  let saved = ''; try { saved = localStorage.getItem('nt-stats-key') || ''; } catch (e) {}
+  if (saved) f.key.value = saved;
+  const li = (rows, a, b) => rows.length ? rows.map((r) => `<li><span>${String(r[a] || '(trực tiếp)').replace(/</g, '&lt;')}</span><b>${r[b]}</b></li>`).join('') : '<li class="muted">Chưa có dữ liệu</li>';
+  const load = async () => {
+    msg.textContent = 'Đang tải...';
+    try {
+      const r = await fetch('/api/thong-ke?ngay=' + f.ngay.value, { headers: { 'x-stats-key': f.key.value } });
+      const d = await r.json();
+      if (!d.ok) { msg.textContent = d.error === 'key' ? 'Sai mật khẩu, hoặc chưa đặt STATS_KEY.' : 'Chưa gắn cơ sở dữ liệu D1.'; out.hidden = true; return; }
+      try { localStorage.setItem('nt-stats-key', f.key.value); } catch (e) {}
+      const sum = (k) => d.byDay.reduce((a, x) => a + (x[k] || 0), 0);
+      out.querySelector('[data-k=xem]').textContent = sum('xem').toLocaleString('vi-VN');
+      out.querySelector('[data-k=bam]').textContent = sum('bam').toLocaleString('vi-VN');
+      out.querySelector('[data-k=sub]').textContent = d.subscribers.toLocaleString('vi-VN');
+      const max = Math.max(1, ...d.byDay.map((x) => x.xem));
+      out.querySelector('[data-spark]').innerHTML = d.byDay.map((x) => `<i title="${x.day}: ${x.xem} lượt xem" style="height:${Math.max(3, x.xem / max * 100)}%"></i>`).join('');
+      out.querySelector('[data-t=pages]').innerHTML = li(d.pages, 'path', 'n');
+      out.querySelector('[data-t=clicks]').innerHTML = li(d.clicks, 'target', 'n');
+      out.querySelector('[data-t=refs]').innerHTML = li(d.refs, 'ref', 'n');
+      out.querySelector('[data-t=subs]').innerHTML = li(d.subscribersByPage, 'page', 'n');
+      out.hidden = false; msg.textContent = `${d.days} ngày gần nhất, giờ Việt Nam.`;
+    } catch (e) { msg.textContent = 'Không tải được. Trang đã chạy trên Cloudflare chưa?'; }
+  };
+  f.addEventListener('submit', (e) => { e.preventDefault(); load(); });
+  if (saved) load();
 })();

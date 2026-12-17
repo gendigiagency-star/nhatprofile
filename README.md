@@ -77,3 +77,12 @@ npx wrangler d1 execute nhattran-life --remote --command "SELECT * FROM subscrib
 
 - Nối GenMastery OS: thêm kênh "Blog nhattran.life", bài duyệt xong tự ghi vào `content/` qua GitHub.
 - Gửi thư tuần thật (Resend, Mailchimp hoặc ConvertKit) từ danh sách `subscribers`.
+
+## Quà tặng, thống kê
+
+- File quà: `public/files/checklist-15-phut-soat-quang-cao.pdf`. Bản gốc là `tools/qua-tang/checklist.html`; sửa xong thì in lại bằng Chrome:
+  `google-chrome --headless --no-pdf-header-footer --print-to-pdf=public/files/checklist-15-phut-soat-quang-cao.pdf tools/qua-tang/checklist.html`
+- Người đọc điền email ở hộp Thư tuần sẽ thấy nút tải checklist ngay. Email được lưu vào D1 (bảng `subscribers`).
+- Trang tự đếm lượt xem, lượt bấm (Zalo, Facebook, hộp gợi ý giữa bài, nút trả lời, link ngoài) vào D1 (bảng `hits`). Không dùng cookie, không lưu IP.
+- Xem số liệu ở `nhattran.life/thong-ke/` sau khi đặt mật khẩu: `npx wrangler secret put STATS_KEY`.
+- Xuất danh sách email: `npx wrangler d1 execute nhattran-life --remote --command "SELECT * FROM subscribers"`.
