@@ -1,4 +1,4 @@
-name = "nhattran-life"
+name = "nhattran-blog"
 main = "src/worker.js"
 compatibility_date = "2026-12-01"
 
@@ -12,8 +12,8 @@ run_worker_first = ["/api/*"]
 # D1 lưu email thư tuần và lượt xem, lượt bấm.
 [[d1_databases]]
 binding = "DB"
-database_name = "nhattran-life"
-database_id = "17df6dde-1705-4bae-9ab5-0503ebe8f803"
+database_name = "nhattran-blog"
+database_id = "8b35f97d-b408-4ffe-9a76-6490c97e9c55"
 
 # Mật khẩu xem trang /thong-ke/ (không ghi vào file này):
 #   npx wrangler secret put STATS_KEY
