@@ -55,7 +55,7 @@ npx wrangler login # đăng nhập Cloudflare (chỉ lần đầu, tự làm tr�
 npm run deploy     # build + đưa lên Cloudflare Workers
 ```
 
-Sau lần deploy đầu: Cloudflare → Workers & Pages → `nhattran-life` → Settings → Domains & Routes → thêm `nhattran.life` (và `www.nhattran.life`). Nếu tên miền đang gắn vào dự án cũ, gỡ ở dự án cũ trước.
+Sau lần deploy đầu: Cloudflare → Workers & Pages → `nhattran-blog` → Settings → Domains & Routes → thêm `nhattran.life` (và `www.nhattran.life`). Nếu tên miền đang gắn vào dự án cũ, gỡ ở dự án cũ trước.
 
 Cách tự động (giống PersonalOS): đưa thư mục này lên GitHub, vào Cloudflare → Workers & Pages → Create → Import a repository, build command `npm run build`, deploy command `npx wrangler deploy`. Mỗi lần `main` đổi, trang tự cập nhật.
 
@@ -64,13 +64,13 @@ Cách tự động (giống PersonalOS): đưa thư mục này lên GitHub, vào
 Mặc định form sẽ báo người đọc nhắn Zalo vì chưa có chỗ lưu email. Để lưu:
 
 ```bash
-npx wrangler d1 create nhattran-life
+npx wrangler d1 create nhattran-blog
 ```
 
 Dán `database_id` vào `wrangler.toml` (bỏ dấu `#` ở 4 dòng `[[d1_databases]]`), deploy lại. Bảng `subscribers` tự tạo. Xem danh sách:
 
 ```bash
-npx wrangler d1 execute nhattran-life --remote --command "SELECT * FROM subscribers ORDER BY created_at DESC"
+npx wrangler d1 execute nhattran-blog --remote --command "SELECT * FROM subscribers ORDER BY created_at DESC"
 ```
 
 ## Việc tiếp theo
@@ -85,4 +85,4 @@ npx wrangler d1 execute nhattran-life --remote --command "SELECT * FROM subscrib
 - Người đọc điền email ở hộp Thư tuần sẽ thấy nút tải checklist ngay. Email được lưu vào D1 (bảng `subscribers`).
 - Trang tự đếm lượt xem, lượt bấm (Zalo, Facebook, hộp gợi ý giữa bài, nút trả lời, link ngoài) vào D1 (bảng `hits`). Không dùng cookie, không lưu IP.
 - Xem số liệu ở `nhattran.life/thong-ke/` sau khi đặt mật khẩu: `npx wrangler secret put STATS_KEY`.
-- Xuất danh sách email: `npx wrangler d1 execute nhattran-life --remote --command "SELECT * FROM subscribers"`.
+- Xuất danh sách email: `npx wrangler d1 execute nhattran-blog --remote --command "SELECT * FROM subscribers"`.
